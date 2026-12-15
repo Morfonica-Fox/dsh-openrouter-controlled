@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "OpenRouter 路由",
+    "description": "加入一个 OpenRouter 模型路由，原生模型列表里只有一个模型 Configured：选中它就按 OpenRouter 面板里挑的模型与供应商路由（对话框模型菜单 → OpenRouter）。面板里包含强制写入的请求体 JSON、采样参数、可搜索且可拖动排序的候选模型列表、每个模型的供应商表（档位与数据政策标签、每百万 token 价格、延迟、吞吐、可用率）、区域选择与导出/导入。API Key 在设置页的 OpenRouter 分组里填写。"
+  }
+}

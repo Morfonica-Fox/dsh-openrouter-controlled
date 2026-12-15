@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="OpenRouter routing">
+  <g fill="none" stroke="#3f4a6d" stroke-width="2" stroke-linecap="round">
+    <path d="M18 26.4 9.6 12.9"/>
+    <path d="M18 26.4 26.4 12.9"/>
+    <path d="M18 26.4V12.2" stroke="#5b8def" stroke-dasharray="1.7 2.3"/>
+  </g>
+  <circle cx="18" cy="27.4" r="2.9" fill="#3f4a6d"/>
+  <circle cx="9.2" cy="11.4" r="2.5" fill="#37a98c"/>
+  <circle cx="26.8" cy="11.4" r="2.5" fill="#37a98c"/>
+  <circle cx="18" cy="10.9" r="2.1" fill="#5b8def"/>
+</svg>

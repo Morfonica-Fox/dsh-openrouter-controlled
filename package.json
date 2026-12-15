@@ -1,0 +1,64 @@
+{
+  "name": "dsh-openrouter",
+  "version": "0.1.0",
+  "description": "OpenRouter provider for DeepSeek Harness: a streaming chat-completions route plus a composer submenu for routing strategy, model/provider allow-lists, sampling parameters, and forced request-body JSON.",
+  "author": "Morfonica_Fox协作DeepSeek V4.1 Flash 1214",
+  "license": "MulanPubL-2.0",
+  "homepage": "https://github.com/Morfonica-Fox/dsh-openrouter-controlled#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Morfonica-Fox/dsh-openrouter-controlled.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Morfonica-Fox/dsh-openrouter-controlled/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "openrouter"
+  ],
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": {
+      "default": "./index.js"
+    },
+    "./client": {
+      "default": "./client.js"
+    },
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test tests/wire.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

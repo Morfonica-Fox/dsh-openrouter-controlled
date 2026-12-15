@@ -1,0 +1,40 @@
+# dsh-openrouter — profile bundle patch.
+#
+# One Host row. It registers the `openrouter` LLM route (streaming chat
+# completions against the configured base URL), the browser route the two UI
+# surfaces talk to, and nothing else. The Client half ships in this same
+# package through `dsh.client`.
+#
+# Later layers override this row by id, and a patch replaces the whole `config`
+# object, so a profile that customizes one field restates the others.
+
+- insert:
+    - id: openrouter
+      name: 'dsh-openrouter'
+      config:
+        # Whether this plugin offers an LLM route. false keeps the settings page
+        # and the composer panel working (they read and write the same state and
+        # key) while no request is routed here.
+        enabled: true
+        # Route name. The default never contests `openrouter`, because
+        # @deepseek-ai/dsh-llm-pi-ai owns that route in any profile that
+        # configures an OpenRouter route there and a duplicate registration
+        # makes that plugin fail. Set `provider: openrouter` only after
+        # removing the pi-ai route.
+        provider: openrouter-routing
+        fallbackProvider: openrouter
+        # Credential reference the route resolves before every request. The
+        # settings page writes this reference through the credential seam, so
+        # the key never enters this file. An environment variable of the same
+        # name is the fallback when nothing is stored.
+        apiKeyEnv: OPENROUTER_API_KEY
+        # Whether this plugin may read the model catalog from the endpoint.
+        # false keeps every request (including the panel's Refresh button) on
+        # the on-disk cache or the built-in list, so nothing is sent.
+        catalogNetwork: true
+        # Optional request attribution headers.
+        appName: DeepSeek Harness
+        appUrl: https://github.com/deepseek-ai/deepseek-harness
+        # Where the plugin keeps its own state and model-catalog cache.
+        # Default: $DSH_HOME/storages/openrouter-state.json
+        # stateFile: ~/.dsh/storages/openrouter-state.json

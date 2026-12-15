@@ -1,0 +1,81 @@
+页面内几个部分
+
+全局JSON请求体覆写的输入框
+采样参数
+
+模型选择列表
+模型选择列表中 可以在最上方搜索模型 并将其加入/移出候选列表
+类似:(仅供参考 实际上要根据所有模型)
++ 模型选择 -----
+| [▼] ☑ MoonshotAI: Kimi K3.1 Pro (moonshotai/kimi-k3.1-pro)
+|  |  (此处为供应商列表)
+| [▼] ☑ DeepSeek: DeepSeek V4.1 Flash 1017 (deeepseek/deepseek-v4.1-flash-1017)
+|  |  (此处为供应商列表)
+| [▸] ☐ Anthropic: Claude Fable 5.2 (anthropic/claude-fable-5.2)
+| [▸] ☐ NVIDIA: Nemotron 3.1 Ultra (nvidia/nemotron-3.1-ultra)
+模型之间应当可以拖拽排序 且被选中的模型自动升到上面 仅被选中的模型之间可以拖拽排序 且记忆顺序
+
+供应商列表 直接参考OpenRouter模型预览页的Providers列表 直接展示政策(ZDR 数据保留合规审查 数据保留不训练 用于训练 与网页图标统一)/价格/在线率/调用模式(公开/对账户不开放/仅限BYOK)/是否可用 但是每个Provider之间没有被 Standard / Tier 的性质隔开 可通过开关选择是否允许此供应商 且供应商之间拖拽排序
+供应商列表就照着OpenRouter的写就可以 但是背景换成透明的
+参考供应商列表样式(此处以Gemini 4 Carbon举例):
++ 模型选择 -----
+| [▼] ☑ Google: Gemini 4 Carbon (google/gemini-4-carbon)
+|  |  ❏ Provider Name And Attributes               | Input / Mtok | Output / Mtok | Cache Read / Mtok | Audio Cache / Mtok | Latency | Throughput | Stability
+|  |  ☑ Google AI Studio [Standard] [Keeping]      | US $4.00     | US $20.00     | US $0.20          | US $0.20           | 3.92s   | 62 tok/s   | 98.16%
+|  |  ☑ Google Vertex [Standard] [Checking]        | US $4.00     | US $20.00     | US $0.20          | US $0.20           | 6.80s   | 31 tok/s   | 95.02%
+|  |  ☐ Google Vertex [Priority] [Checking]        | US $7.20     | US $36.00     | US $0.36          | US $0.36           | 6.14s   | 27 tok/s   | 99.57%
+|  |  ........
+|  +------------------------------------
+|  |  ◉ No Region Restricted   ◯ EU Region   ◯ US Region
+|  |  Retention: ☑ Retains prompts   ☑ Zero retention   ☑ 30 days retention
+|  |  Trains:      ☑ Yes   ☑ No
+|  |  BYOK:        ☑ Yes   ☑ No
+|  |  Provisional: ☑ Yes   ☑ No
+
+注: [Standard] 不做替换 其他都做替换
+[Training]:    用于训练
+[Keeping]:     保留数据不训练
+[Checking]:    合规审查
+[ZDR]:         无数据保留
+[Provisional]: 临时供应商 未审查(如截止2026/12/13的MiniMax)
+图标直接用OpenRouter网页里的
+
+最终样例:
++ OpenRouter Controlled --------------------------------------------------------------------------------------------------------------------------------------------X
+| + JSON Force Write ------------------
+| | {
+| |
+| | }
+| +------------------------------------
+|
+| + Model Select [↺] -------------------
+| | [▼] ☑ Google: Gemini 4 Carbon (google/gemini-4-carbon)
+| |  |  ❏ Provider Name And Attributes               | Input / Mtok | Output / Mtok | Cache Read / Mtok | Audio Cache / Mtok | Latency | Throughput | Stability
+| |  |  ☑ Google AI Studio [Standard] [Keeping]      | US $4.00     | US $20.00     | US $0.20          | US $0.20           | 3.92s   | 62 tok/s   | 98.16%
+| |  |  ☑ Google Vertex [Standard] [Checking]        | US $4.00     | US $20.00     | US $0.20          | US $0.20           | 6.80s   | 31 tok/s   | 95.02%
+| |  |  ☐ Google Vertex [Priority] [Checking]        | US $7.20     | US $36.00     | US $0.36          | US $0.36           | 6.14s   | 27 tok/s   | 99.57%
+| |  |  ........
+| |  + Restricted Providers -----------------------------
+| |  |  ◉ No Region Restricted   ◯ EU Region   ◯ US Region
+| |  |  Retention: ☑ Retains prompts   ☑ Zero retention   ☑ 30 days retention
+| |  |  Trains:      ☑ Yes   ☑ No
+| |  |  BYOK:        ☑ Yes   ☑ No
+| |  |  Provisional: ☑ Yes   ☑ No
+| |  + Sample Arguments ---------------------------------
+| |  | ☑ Temperature         [0.2____]
+| |  | ☐ Top P               [1______]
+| |  | ☐ Top K               [40_____]
+| |  | ☐ Frequency Penalty   [0______]
+| |  | ☐ Presence Penalty    [0______]
+| |  | ☐ Repetition Penalty  [1______]
+| |  | ☐ Seed                [0______]
+| | [▼] ☑ MoonshotAI: Kimi K3.1 Pro (moonshotai/kimi-k3.1-pro)
+| |  |  (此处为供应商列表)
+| | [▼] ☑ DeepSeek: DeepSeek V4.1 Flash 1214 (deeepseek/deepseek-v4.1-flash-1214)
+| |  |  (此处为供应商列表)
+| | [▸] ☐ Anthropic: Claude Fable 5.2 (anthropic/claude-fable-5.2)
+| | [▸] ☐ NVIDIA: Nemotron 3.1 Ultra (nvidia/nemotron-3.1-ultra)
+| +----------------------------
+|
+| [Save] [Export] [Import] [Open Configure Dir]                                                                                                               [Exit] |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
