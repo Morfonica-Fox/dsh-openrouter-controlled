@@ -10,7 +10,7 @@
 
 - insert:
     - id: openrouter
-      name: 'dsh-openrouter'
+      name: 'dsh-openrouter-controlled'
       config:
         # Whether this plugin offers an LLM route. false keeps the settings page
         # and the composer panel working (they read and write the same state and

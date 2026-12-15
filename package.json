@@ -1,7 +1,7 @@
 {
-  "name": "dsh-openrouter",
+  "name": "dsh-openrouter-controlled",
   "version": "0.1.0",
-  "description": "OpenRouter provider for DeepSeek Harness: a streaming chat-completions route plus a composer submenu for routing strategy, model/provider allow-lists, sampling parameters, and forced request-body JSON.",
+  "description": "OpenRouter routing for DeepSeek Harness. An OpenRouter Controlled route (single Configured model) with per-model sampling, provider allow-list and priority order, data-policy filters, a request-body preview, and forced request-body JSON.",
   "author": "Morfonica_Fox协作DeepSeek V4.1 Flash 1214",
   "license": "MulanPubL-2.0",
   "homepage": "https://github.com/Morfonica-Fox/dsh-openrouter-controlled#readme",

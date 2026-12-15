@@ -85,11 +85,11 @@ OpenRouter 路由默认注册为 **`openrouter-routing`**：`openrouter` 这个�
 
 ```yaml
 - id: openrouter
-  name: dsh-openrouter
+  name: dsh-openrouter-controlled
   config:
     enabled: true                       # false 时不注册路由，界面仍可用
-    provider: openrouter                # 首选路由名
-    fallbackProvider: openrouter-routing # 首选名被别人占用时改用它（并被状态栏写明）
+    provider: openrouter-routing        # 首选路由名（不抢 llm-pi-ai 的 openrouter）
+    fallbackProvider: openrouter        # 首选名被别人占用时改用它（并被状态栏写明）
     apiKeyEnv: OPENROUTER_API_KEY       # 凭据名；设置页写入这里，环境变量是兜底
     catalogNetwork: true                # false 时一律不联网，只用磁盘缓存/内置列表
     appName: DeepSeek Harness           # 可选：x-title 归因头
