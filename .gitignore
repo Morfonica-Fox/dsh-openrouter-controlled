@@ -25,3 +25,7 @@ credentials*.yml
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local backups
+*.bak
+

@@ -10,7 +10,7 @@
 //
 // Hand-written __ModuleLoader__ factory (no build step). The only external
 // require is react, which the loader module table provides.
-window.__ModuleLoader__.load({ id: "dsh-openrouter", factory: (require) => {
+window.__ModuleLoader__.load({ id: "dsh-openrouter-controlled", factory: (require) => {
 
 	var module = { exports: {} };
 	var exports = module.exports;
@@ -1938,7 +1938,7 @@ window.__ModuleLoader__.load({ id: "dsh-openrouter", factory: (require) => {
 
 		const exportConfig = useCallback(() => {
 			if (draft === null) return;
-			const payload = { app: "dsh-openrouter", version: 2, exportedAt: new Date().toISOString(), state: draft };
+			const payload = { app: "dsh-openrouter-controlled", version: 2, exportedAt: new Date().toISOString(), state: draft };
 			try {
 				const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
 				const url = URL.createObjectURL(blob);

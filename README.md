@@ -114,7 +114,7 @@ OpenRouter 路由默认注册为 **`openrouter-routing`**：`openrouter` 这个�
 - 推理内容（`delta.reasoning`）进入 reasoning 块；工具调用参数按原始 JSON 字符串透传，参数不是合法 JSON 时请求以 `MALFORMED_RESPONSE` 失败。
 - 图片按 OpenAI 兼容的 `image_url`（base64 data URL）发送，最长边 2048、单图 4 MiB 目标；附件服务不可用时退化成一行文本说明，不会让请求失败。
 - 请求失败按状态码映射为稳定的错误码（`AUTH` / `QUOTA` / `RATE_LIMIT` / `INVALID_REQUEST` / `SERVER` / `CONTEXT_WINDOW_EXCEEDED`），`RATE_LIMIT` 等可被 Harness 的重试策略重试。
-- 图标是插件自绘的简单字形，不是 OpenRouter 站点素材；策略标签也只反映目录实际给出的字段。
+- 插件图标由作者提供（`icon.png`，1024×1024 PNG）；策略标签只反映目录实际给出的字段。
 - 本插件不收集遥测，除上述接口地址外不向任何第三方发送数据。
 
 ## 隐私与凭据
