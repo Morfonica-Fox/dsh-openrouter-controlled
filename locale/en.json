@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "OpenRouter routing",
-    "description": "Adds an OpenRouter model route whose native model list entry is the single model Configured: choosing it routes every request through the models and providers picked in the OpenRouter panel (composer model menu → OpenRouter). The panel holds forced request-body JSON, sampling parameters, a searchable model list with drag-to-order, per-model provider tables with tier and data-policy badges, prices per million tokens, latency, throughput, stability, region selection, and export/import. Set the API key on the OpenRouter page in Settings."
+    "description": "Adds an OpenRouter model route whose native model list entry is the single model Configured: choosing it routes every request through the models and providers picked in the OpenRouter panel (composer model menu → OpenRouter). The panel holds forced request-body JSON, sampling parameters, a searchable model list with drag-to-order, per-model provider tables with tier and data-policy badges, prices per million tokens, latency, throughput, stability, region selection, and export/import. Set the API key on the OpenRouter page in Settings. It also registers subagent tools (subagent_spawn, subagent_inject, subagent_stop, subagent_progress), gated by the native subagent depth and concurrency settings."
   }
 }

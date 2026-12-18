@@ -2,7 +2,7 @@
 
 > 仓库：<https://github.com/Morfonica-Fox/dsh-openrouter-controlled> · 许可证：[MulanPubL-2.0](LICENSE) · 作者：Morfonica_Fox协作DeepSeek V4.1 Flash 1214
 
-给 DeepSeek Harness 增加一个 **OpenRouter** 模型路由，以及配套的两个界面：
+给 DeepSeek Harness 增加一个 **OpenRouter** 模型路由、配套的两个界面，以及 4 个子智能体工具（`subagent_spawn` / `subagent_inject` / `subagent_stop` / `subagent_progress`，见下文）：
 
 - **设置 → OpenRouter**：填 API Key、改接口地址、看路由注册状态。
 - **对话框 → 模型菜单 → OpenRouter**（`Routing & parameters` 一行）：打开 `OpenRouter Controlled` 控制面板。
@@ -81,6 +81,24 @@ OpenRouter 路由默认注册为 **`openrouter-routing`**：`openrouter` 这个�
 
 > 注意：OpenRouter 的 `provider` 是请求级设置。候选列表跨多个模型时，主模型的允许列表会作用到兜底模型上；需要严格按模型限制时，把候选列表收敛成一个模型。
 
+## 子智能体工具（Tool calls）
+
+插件还向主 Agent 注册 4 个工具，用来指挥它自己的子智能体树。它们全部经由 Harness 原生的 `subagents` 服务执行，不另起一套调度：
+
+| 工具 | 作用 | 参数 |
+|---|---|---|
+| `subagent_spawn` | 开一个子智能体（后台跑，马上返回名字；结束时原生运行时会照常发完成通知） | 必填 `prompt`、`description`；可选 `name`（短名，唯一）、`mode`：`spawn`（默认，全新上下文）或 `fork`（继承父会话已完成的轮次） |
+| `subagent_inject` | 直接给子智能体注入提示词：在跑的会在下一步收到，空闲的会被唤起新的一轮；只返回 `messageId`，不等回复 | `agent`（`subagent_progress` 里的名字，如 `reviewer` 或 `reviewer/checker`）、`message` |
+| `subagent_stop` | 立刻让子智能体停下当前工作：中断请求被接受即返回，不等它安静下来。本地（spawn/fork）子智能体保留会话，可再用 `subagent_inject` 唤醒；它自己开的子智能体不受影响；外部子智能体则永久停止 | `agent` |
+| `subagent_progress` | 读目前进度：不带 `agent` 时列出整棵子智能体树每个成员的 `running` / `inactive` 状态、描述和共享容量 `running/limit`；带 `agent` 时再附上它最近一条助手输出（过长会截断）与计时（当前回合已运行多久、之前回合耗时等，来自 `subagentTiming` 投影） | `agent`（可选） |
+
+约束仍然归 Harness 原生设置管：
+
+- 这些工具只在 `tools` / `subagents` / `agents` 服务都在线时注册；子智能体服务没挂就没有这些工具。
+- `subagent_spawn` 遵守 Host 的 **子智能体 → 运行限制 → 最大递归深度**（`subagent.maxDepth`）：设为 0（「禁用子智能体」）时直接拒绝；调用者自己的委派深度已到上限时也拒绝。`subagent_inject` / `subagent_stop` 只能作用于调用者自己的后代（`resolveName` 查树，`interrupt` 做祖先鉴权）。
+- 并发上限仍是原生的 **子智能体并行数量上限**（`subagent.maxActiveSubagents`，默认 8）：`startActivation` 在共享池满时拒绝新的启动；本插件不另设计数器，也不绕过它。
+- `subagent_stop` 是请求式中断：返回 `accepted: true` 只说明中断信号被接受；`inactive` 只说明没有回合在跑，不代表成功或失败。
+
 ## 配置
 
 ```yaml
@@ -130,7 +148,7 @@ OpenRouter 路由默认注册为 **`openrouter-routing`**：`openrouter` 这个�
 ## 开发
 
 ```sh
-node --test tests/wire.test.mjs   # 离线测试：状态合并、请求体、价格/分类、SSE 解析、错误码
+node --test tests/wire.test.mjs tests/subagent-tools.test.mjs   # 离线测试：状态合并、请求体、价格/分类、SSE 解析、错误码；子智能体工具的参数校验、策略门禁与调用参数
 ```
 
 测试不访问网络（`fetch` 被替换）。

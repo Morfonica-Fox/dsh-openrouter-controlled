@@ -19,6 +19,7 @@ import { createCatalog } from './lib/catalog.js'
 import { normalizeConfig } from './lib/config.js'
 import { createRouteHandler, ROUTE_PATH } from './lib/routes.js'
 import { createStateStore } from './lib/state.js'
+import { registerSubagentTools } from './lib/subagent-tools.js'
 
 /** Cordis plugin name used by loader diagnostics. */
 export const name = 'openrouter'
@@ -146,6 +147,16 @@ export function apply(ctx, config = {}) {
         logger: ctx.logger,
       }),
     }), 'dsh-openrouter: panel routes')
+  })
+
+  // Subagent delegation tools. Registered only while the host's `tools`,
+  // `subagents` and `agents` services are present; when the subagent service
+  // is not mounted (or the bundle is offline) nothing is registered at all.
+  // Each call still goes through the native subagent service, so the host's
+  // `subagent.maxDepth` / `maxActiveSubagents` settings and ancestry checks
+  // keep deciding what is allowed.
+  ctx.inject(['tools', 'subagents', 'agents'], (scope) => {
+    registerSubagentTools(scope)
   })
 
   try {
