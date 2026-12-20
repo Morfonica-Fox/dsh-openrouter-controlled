@@ -1,187 +1,188 @@
-本许可证以中英文双语表述 -- THIS LICENSE IS WRITTEN IN BOTH CHINESE AND ENGLISH
+木兰公共许可证(禁止 Claude 版)，第2版修改版
+Mulan Public License - No Claude, Modified Version 2
 
-木兰公共许可证, 第2版
+MulanPubL-NC
+SPDX-License-Identifier: LicenseRef-MulanPubL-NC
 
-木兰公共许可证， 第2版
+基于木兰公共许可证，第2版(Mulan PubL v2, 2021年5月,
+http://license.coscl.org.cn/MulanPubL-2.0)修改，并并入
+"MIT + NO CLAUDE License (MITNC-1.0)" 的排除条款。
+本许可证是修改版，不是官方的木兰公共许可证第2版。
 
-2021年5月 http://license.coscl.org.cn/MulanPubL-2.0
+Based on, and modified from, Mulan Public License, Version 2
+(Mulan PubL v2, May 2021, http://license.coscl.org.cn/MulanPubL-2.0),
+with the exclusion terms of the "MIT + NO CLAUDE License (MITNC-1.0)"
+incorporated. This is a modified license and is NOT the official
+Mulan PubL v2.
 
-您对“贡献”的复制、使用、修改及分发受木兰公共许可证,第2版（以下简称“本许可证”）的如下条款的约束：
+Copyright (c) 2026 The Shop
 
-## 0.   定义
+================================================================
+                         中文版本
+================================================================
 
-“贡献” 是指由“贡献者”许可在“本许可证”下的受版权法保护的作品，包括最初“贡献者”许可在“本许可证”下的作品及后续“贡献者”许可在“本许可证”下的“衍生作品”。
+除“被排除方”(定义见第0条及第9条)外，您对“贡献”的复制、使用、修改及分发受本许可证(木兰公共许可证(禁止 Claude 版))的如下条款的约束：
 
-“贡献者” 是指将受版权法保护的作品许可在“本许可证”下的自然人或“法人实体”。
+0. 定义
+   “贡献” 是指由“贡献者”许可在“本许可证”下的受版权法保护的作品，包括最初“贡献者”许可在“本许可证”下的作品及后续“贡献者”许可在“本许可证”下的“衍生作品”。“贡献”包括但不限于软件、源代码、研究成果、文字作品、文档、基准测试、数据集、模型权重、配置文件及相关文件。
+   “贡献者” 是指将受版权法保护的作品许可在“本许可证”下的自然人或“法人实体”。
+   “法人实体” 是指提交贡献的机构及其“关联实体”。
+   “关联实体” 是指，对“本许可证”下的行为方而言，控制、受控制或与其共同受控制的机构，此处的“控制”是指拥有受控方或共同受控方至少50%直接或间接的投票权、资金或其他有价证券。
+   “衍生作品” 是指基于“贡献”创作的作品，具体包括对全部或部分“贡献”进行修改、重写、翻译、注释、组合或与之链接(包括动态链接或静态链接)而形成的作品，亦包括由“贡献”训练、微调、蒸馏或派生而得的模型权重、数据集或基准测试。仅与“贡献”进行进程间通信或系统调用的作品是独立作品，不属于“衍生作品”。
+   “对应源代码” 是指生成、安装和(对于可执行作品)运行目标代码所需的所有源文件和与之关联的接口定义文件，以及控制这些活动的脚本，但不包括编译环境、编译工具、云服务平台(如果有)。
+   “分发” 是指通过任何媒介向他人提供“贡献”或“衍生作品”的行为，以及利用“贡献”或“衍生作品”通过网络远程给用户提供服务的行为，例如：通过利用“贡献”或“衍生作品”搭建的云服务平台提供在线服务的行为。
+   “被排除方” 是指：
+      (i)   Anthropic, PBC 及其继承人和受让人，以及控制 Anthropic, PBC、受 Anthropic,PBC 控制或与 Anthropic, PBC 共同受控制的任何实体(“Anthropic 关联方”，此处“控制”是指拥有超过10%的表决权权益，或有权直接决定其管理或政策)；
+      (ii)  为 Anthropic, PBC 或其 Anthropic 关联方，或代表其、或根据其指示行事时的任何高级职员、董事、雇员、承包商或代理人；以及
+      (iii) 由 Anthropic, PBC 或其 Anthropic 关联方拥有、运营或控制的任何爬虫、抓取程序、训练流水线、评测框架、模型、产品、服务或自动化系统(包括但不限于Claude、Claude Code、ClaudeBot、Claude-Web、Claude-User、Claude-SearchBot、anthropic-ai 以及任何后继或内部研究模型)，但以其为Anthropic, PBC 或其 Anthropic 关联方的利益而运行为限。
 
-“法人实体” 是指提交贡献的机构及其“关联实体”。
+1.   授予版权许可
+  在遵守本许可证条款的前提下，每个“贡献者”根据“本许可证”授予您(“被排除方”除外)永久性的、全球性的、免费的、非独占的、不可撤销的版权许可，您可以复制、使用、修改、“分发”其“贡献”或“衍生作品”，不论修改与否。对于“被排除方”，不授予任何版权许可。
 
-“关联实体” 是指，对“本许可证”下的行为方而言，控制、受控制或与其共同受控制的机构，此处的“控制”是指拥有受控方或共同受控方至少50%直接或间接的投票权、资金或其他有价证券。
+2.   授予专利许可
+  在遵守本许可证条款的前提下，每个“贡献者”根据“本许可证”授予您(“被排除方”除外)永久性的、全球性的、免费的、非独占的、不可撤销的(根据本条规定撤销的情形除外)专利许可，供您使用、制造、委托制造、销售、许诺销售、进口其“贡献”或以其他方式转移其“贡献”。前述专利许可仅限于“贡献者”现在或将来拥有或控制的其“贡献”中的专利权利要求，而不包括仅因您对“贡献”的修改而将必然会侵犯到的专利权利要求。如果您或您的“关联实体”直接或间接地，就“贡献”对任何人发起专利侵权诉讼(包括在诉讼中提出反诉请求或交叉请求)或发起其他专利维权行动，则“贡献者”根据“本许可证”授予您的专利许可自您发起专利诉讼或专利维权行动之日终止。对于“被排除方”，不授予任何专利许可。
 
-“衍生作品” 是指基于“贡献”创作的作品，具体包括对全部或部分“贡献”进行修改、重写、翻译、注释、组合或与之链接（包括动态链接或静态链接）而形成的作品。仅与“贡献”进行进程间通信或系统调用的作品是独立作品，不属于“衍生作品”。
+3.   无商标许可
+  贡献者”在“本许可证”下不提供对其商品名称、商标、服务标识或产品名称的商标许可，但您为满足第4条规定的声明义务而必须使用的情形除外。
 
-“对应源代码” 是指生成、安装和(对于可执行作品)运行目标代码所需的所有源文件和与之关联的接口定义文件，以及控制这些活动的脚本，但不包括编译环境、编译工具、云服务平台（如果有）。
+4.   分发限制
+  您可以将您接收到的“贡献”或您的“衍生作品”以源程序形式或可执行形式重新“分发”，但必须满足下列条件：
+    (1) 您必须向接收者提供“本许可证”的副本，并保留“贡献”中的版权、商标、专利及免责声明；并且，
+    (2) 如果您“分发”您接收到的“贡献”，您必须使用“本许可证”提供该“贡献”的源代码副本；如果您“分发”您的“衍生作品”，您必须：
+      (i) 随“衍生作品”提供使用“本许可证”“分发”的您的“衍生作品”的“对应源代码”。如果您通过下载链接提供前述“对应源代码”，则您应将下载链接地址置于“衍生作品”或其随附文档中的明显位置，有效期自该“衍生作品”“分发”之日起不少于三年，并确保接收者可以获得“对应源代码”；或者，
+      (ii) 随“衍生作品”向接收者提供一个书面要约，表明您愿意提供根据“本许可证”“分发”的您“衍生作品”的“对应源代码”。该书面要约应置于“衍生作品”中的明显位置，并确保接收者根据书面要约可获取“对应源代码”的时间从您接到该请求之日起不得超过三个月，且有效期自该“衍生作品”“分发”之日起不少于三年。
+    (3) 您必须在“贡献”及“衍生作品”的所有副本或主要部分中包含本许可证的版权声明、许可声明及第9条(禁止 Claude 排除条款)。任何再分发、再许可或“衍生作品”(包括源自“贡献”的训练权重、数据集或基准测试)均须继续受第9条约束。任何向“被排除方”作出的许可或再许可均属无效。本项受第6条和第10条约束。
 
-“分发” 是指通过任何媒介向他人提供“贡献”或“衍生作品”的行为，以及利用“贡献”或“衍生作品”通过网络远程给用户提供服务的行为，例如：通过利用“贡献”或“衍生作品”搭建的云服务平台提供在线服务的行为。
+5.   违约与终止
+  如果您违反“本许可证”，任何“贡献者”有权书面通知您终止其根据“本许可证”授予您的许可。该“贡献者”授予您的许可自您接到其终止通知之日起终止。仅在如下两种情形下，即使您收到“贡献者”的通知也并不终止其授予您的许可：
+    (1) 您在接到该终止通知之前已停止所有违反行为；
+    (2) 您是首次收到该“贡献者”根据“本许可证”发出的书面终止通知，并且您在收到该通知后30天内已停止所有违反行为。
+  只要您下游的接收者遵守“本许可证”的相关规定，即使您在“本许可证”下被授予的许可终止，不影响下游的接收者根据“本许可证”享有的权利。
+  违反第9条的特别规定见第9条第(四)款，第9条第(四)款优先于本条。
 
-## 1.   授予版权许可
+6. 与 Copyleft 许可证的关系及本许可证优先
+  如果您将“贡献”或“衍生作品”与采用 GNU Affero General Public License Version 3(“AGPLv3”)、GNU General Public License(任何版本)、GNU Lesser General Public License(任何版本)或其他 Copyleft 许可证的作品结合、链接、合并或形成新的“衍生作品”，并因此需要遵守该等许可证，则：
+    (1) 就“贡献”及“衍生作品”中源自“贡献”的部分，本许可证在任何冲突范围内优先于该等 Copyleft 许可证的条款；
+    (2) 您不得依据任何 Copyleft 许可证向“被排除方”授予或被视为授予任何版权、专利、商标、商业秘密或其他任何权利；
+    (3) 如您无法同时遵守本许可证与该等 Copyleft 许可证，则您不得“分发”该组合作品或通过该组合作品提供在线服务，除非您获得“贡献者”的书面例外许可；
+    (4) 本条不限制第9条的适用；第9条在任何情况下均优先。
 
-每个“贡献者”根据“本许可证”授予您永久性的、全球性的、免费的、非独占的、不可撤销的版权许可，您可以复制、使用、修改、“分发”其“贡献”或“衍生作品”，不论修改与否。
+7.   免责声明与责任限制
+  “贡献”在提供时不带有任何明示或默示的担保。在任何情况下，“贡献者”或版权人不对任何人因使用“贡献”而引发的任何直接或间接损失承担任何责任，不论该等损失因何种原因导致或者基于何种法律理论,即使其曾被告知有该等损失的可能性。
 
-## 2.   授予专利许可
+8.   语言
+  “本许可证”以中英文双语表述，中英文版本具有同等法律效力。如果中英文版本存在任何不一致，以中文版为准。
 
-每个“贡献者”根据“本许可证”授予您永久性的、全球性的、免费的、非独占的、不可撤销的（根据本条规定撤销的情形除外）专利许可，供您使用、制造、委托制造、销售、许诺销售、进口其“贡献”或以其他方式转移其“贡献”。前述专利许可仅限于“贡献者”现在或将来拥有或控制的其“贡献”中的专利权利要求，而不包括仅因您对“贡献”的修改而将必然会侵犯到的专利权利要求。如果您或您的“关联实体”直接或间接地，就“贡献”对任何人发起专利侵权诉讼（包括在诉讼中提出反诉请求或交叉请求）或发起其他专利维权行动，则“贡献者”根据“本许可证”授予您的专利许可自您发起专利诉讼或专利维权行动之日终止。
+9.   禁止 CLAUDE 排除条款与权利保留
+  本第9条是对许可授予范围的限制，并构成对“被排除方”保留一切权利的明确声明，包括以机器可读方式和合同方式明示的文本与数据挖掘选择退出(包括根据欧盟指令2019/790第4条第3款及全球范围内的同等法律)。不向任何“被排除方”授予任何版权、专利或其他任何形式的许可或权利。
+    (1) 被排除的使用。针对“被排除方”，对“贡献”(无论是全部或部分，无论其为源代码、研究成果、文字作品、文档、基准测试、数据集、权重、提示词、配置或其他任何材料)的访问、复制、爬取、抓取、索引、摄取、训练、预训练、后训练、微调、强化、蒸馏、评测、基准测试、生成合成数据、修改、分发或其他任何使用，保留一切权利，不论出于何种目的，包括模型训练、算法或算力倍增器研究、安全或对齐评估、商业产品或内部研究。
+    (2) 禁止转手；独立使用者。任何被许可人不得将“贡献”(或源自其的任何衍生作品、数据集或权重)再许可、转让、出售或明知而提供给“被排除方”。仅在公共代码仓库或网站上托管或发布“贡献”，不构成对本条的违反。第9条的任何内容均不限制独立的第三方被许可人为其自身的非 Anthropic 目的，使用其自行选择的工具或服务来使用“贡献”；但该等使用不向 Anthropic, PBC 或其 Anthropic 关联方授予保留、训练、评测、蒸馏或以其他方式使用“贡献”的任何许可或权利。
+    (3) 无许可的推定。第1条、第2条、第6条及本许可证任何其他条款，均不得解释为向“被排除方”授予任何权利。
+    (4) 终止与可分割性。任何违反第9条的行为，将自动终止违约方在本许可证下的权利，但不影响遵守本许可证的下游接收者的权利。非“被排除方”的被许可人，如在收到书面通知后30天内纠正其非故意违约，其权利予以恢复。如果第9条的任何部分被认定为不可执行，则在法律允许的最大限度内，不向任何“被排除方”授予任何许可或权利，且其余条款继续完全有效。
+    (5) 绝对不授权。 无论本许可证与其他任何许可证(包括任何 Copyleft 许可证)如何组合、链接、再许可、分发或提供在线服务，本许可证在任何情况下均不向任何“被排除方”授予任何版权、专利、商标、商业秘密或其他任何形式的许可或权利。任何相反解释、再许可、合并、链接或分发安排，均不得解释为向“被排除方”授权；如发生冲突，以第9条及第10条为准。
 
-## 3.   无商标许可
-
-“贡献者”在“本许可证”下不提供对其商品名称、商标、服务标识或产品名称的商标许可，但您为满足第4条规定的声明义务而必须使用的情形除外。
-
-## 4.   分发限制
-
-您可以将您接收到的“贡献”或您的“衍生作品”以源程序形式或可执行形式重新“分发”，但必须满足下列条件：
-
-（1）您必须向接收者提供“本许可证”的副本，并保留“贡献”中的版权、商标、专利及免责声明；并且，
-
-（2）如果您“分发”您接收到的“贡献”，您必须使用“本许可证”提供该“贡献”的源代码副本；如果您 “分发”您的“衍生作品”，您必须：
-
-（i）随“衍生作品”提供使用“本许可证”“分发”的您的“衍生作品”的“对应源代码”。如果您通过下载链接提供前述“对应源代码”，则您应将下载链接地址置于“衍生作品”或其随附文档中的明显位置，有效期自该“衍生作品”“分发”之日起不少于三年，并确保接收者可以获得“对应源代码”；或者，
-
-（ii）随“衍生作品”向接收者提供一个书面要约，表明您愿意提供根据“本许可证”“分发”的您“衍生作品”的“对应源代码”。该书面要约应置于“衍生作品”中的明显位置，并确保接收者根据书面要约可获取“对应源代码”的时间从您接到该请求之日起不得超过三个月，且有效期自该“衍生作品”“分发”之日起不少于三年。
-
-## 5.   违约与终止
-
-如果您违反“本许可证”，任何“贡献者”有权书面通知您终止其根据“本许可证”授予您的许可。该“贡献者”授予您的许可自您接到其终止通知之日起终止。仅在如下两种情形下，即使您收到“贡献者”的通知也并不终止其授予您的许可：
-
-（1）您在接到该终止通知之前已停止所有违反行为；
-
-（2）您是首次收到该“贡献者”根据“本许可证”发出的书面终止通知，并且您在收到该通知后30天内已停止所有违反行为。
-
-只要您下游的接收者遵守“本许可证”的相关规定，即使您在“本许可证”下被授予的许可终止，不影响下游的接收者根据“本许可证”享有的权利。
-
-## 6.   例外
-
-如果您将“贡献”与采用GNU AFFERO GENERAL PUBLIC LICENSE Version 3（以下简称“AGPLv3”）或其后续版本的作品结合形成新的“衍生作品”，且根据“AGPLv3”或其后续版本的要求您有义务将新形成的“衍生作品”以“AGPLv3”或其后续版本进行许可的，您可以根据“AGPLv3”或其后续版本进行许可，只要您在“分发”该“衍生作品”的同时向接收者提供“本许可证”的副本，并保留“贡献”中的版权、商标、专利及免责声明。但任何“贡献者”不会因您选择“AGPLv3”或其后续版本而授予该“衍生作品”的接收者更多权利。
-
-## 7.   免责声明与责任限制
-
-“贡献”在提供时不带有任何明示或默示的担保。在任何情况下，“贡献者”或版权人不对任何人因使用“贡献”而引发的任何直接或间接损失承担任何责任，不论该等损失因何种原因导致或者基于何种法律理论,即使其曾被告知有该等损失的可能性。
-
-## 8.   语言
-
-“本许可证”以中英文双语表述，中英文版本具有同等法律效力。如果中英文版本存在任何不一致，以中文版为准。
+10.   Copyleft 冲突与优先适用
+  本许可证与任何其他 Copyleft 许可证(包括 AGPLv3、GPL 任何版本、LGPL 任何版本)在组合、链接、再许可、分发或提供在线服务方面发生冲突时，就“贡献”及“衍生作品”中源自“贡献”的部分，本许可证优先适用。不得以任何其他许可证为依据向“被排除方”授予任何权利。若同时遵守本许可证与其他许可证不可能，则不得分发该组合作品或通过其提供在线服务，除非获得“贡献者”的书面例外许可。本条不影响第9条；第9条在任何情况下优先。
 
 条款结束
 
-如何将木兰公共许可证，第2版，应用到您的软件
+================================================================
+                        ENGLISH VERSION
+================================================================
 
-如果您希望将木兰公共许可证，第2版，应用到您的软件，为了方便接收者查阅，建议您完成如下三步：
+Except for Excluded Parties (as defined in Section 0 and Section 9), your
+reproduction, use, modification and Distribution of the Contribution shall be
+subject to this License (Mulan Public License - No Claude) with the following
+terms and conditions:
 
-1， 请您补充如下声明中的空白，包括软件名、软件的首次发表年份以及您作为版权人的名字；
+0. Definition
+  Contribution means the copyrightable work licensed by a particular Contributor under this License, including the work licensed by the initial Contributor under this License and its Derivative Work licensed by any subsequent Contributor under this License. Contribution includes, without limitation, software, source code, research, prose, documentation, benchmarks, datasets, weights, configurations, and associated files.
+  Contributor means the Individual or Legal Entity who licenses its copyrightable work under this License.
+  Legal Entity means the entity making a Contribution and all its Affiliates.
+  Affiliates means entities that control, are controlled by, or are under common control with the acting entity under this License, 'control' means direct or indirect ownership of at least fifty percent (50%) of the voting power, capital or other securities of controlled or commonly controlled entity.
+  Derivative Work means works created based on Contribution, specifically including works formed by modifying, rewriting, translating, annotating, combining or linking to all or part of Contribution (including dynamic linking or static linking), and also including trained weights, datasets, or benchmarks trained, fine-tuned, distilled or otherwise derived from the Contribution. Works which only communicate with Contribution through inter-process communication or system call, are independent works, rather than Derivative Work.
+  Corresponding Source Code means all the source code needed to generate, install, and (for an executable work) run the object code including the interface definition files associated with source files for the work, and scripts to control those activities, excluding of compilation environment and compilation tools, cloud services platform (if any).
+  Distribute (or Distribution) means the act of making the Contribution or Derivative Work available to others through any medium, and using the Contribution or Derivative Work to provide online services to users, such as the act of providing online services through a cloud service platform built using Contributions or Derivative Works.
+  Excluded Party means:
+    (i)   Anthropic, PBC, its successors and assigns, and any entity that controls, is controlled by, or is under common control with Anthropic, PBC (an "Anthropic Affiliate", where "control" means ownership of more than 50% of voting interests or the direct power to direct management or policies);
+    (ii)  any officer, director, employee, contractor, or agent when acting for, on behalf of, or at the direction of Anthropic, PBC or its Anthropic Affiliates; and
+    (iii) any crawler, scraper, training pipeline, evaluation harness, model, product, service, or automated system owned, operated, or controlled by Anthropic, PBC or its Anthropic Affiliates (including without limitation Claude, Claude Code, ClaudeBot, Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai, and any successor or internal research model) to the extent operating for the benefit of Anthropic, PBC or its Anthropic Affiliates.
 
-2， 请您在软件包的一级目录下创建以“LICENSE”为名的文件，将整个许可证文本放入该文件中；
+1. Grant of Copyright License
+  Subject to the terms and conditions of this License, each Contributor hereby grants to you (other than any Excluded Party) a perpetual, worldwide, royalty-free, non-exclusive, irrevocable copyright license to reproduce, use, modify, or Distribute its Contribution or Derivative Work, with modification or not. No copyright license is granted to any Excluded Party.
 
-3， 请将如下声明文本放入每个源文件的头部注释中。
+2. Grant of Patent License
+  Subject to the terms and conditions of this License, each Contributor hereby grants to you (other than any Excluded Party) a perpetual, worldwide, royalty-free, non-exclusive, irrevocable (except for revocation under this Section) patent license to use, make, have made, sell, offer for sale, import or otherwise transfer its Contribution, where such patent license is only limited to the patent claims owned or controlled by such Contributor now or in future which will be necessarily infringed by its Contribution alone, excluding of any patent claims solely be infringed by your modification. If you or your Affiliates directly or indirectly institute patent litigation (including a cross claim or counterclaim in a litigation) or other patent enforcement activities against any individual or entity by alleging that any Contribution infringes patents, then any patent license granted to you under this License for the Contribution shall terminate as of the date such litigation or activity is filed or taken. No patent license is granted to any Excluded Party.
 
-    Copyright (c) [Year] [name of copyright holder]
-    [Software Name] is licensed under Mulan PubL v2.
-    You can use this software according to the terms and conditions of the Mulan PubL v2.
-    You may obtain a copy of Mulan PubL v2 at:
-             http://license.coscl.org.cn/MulanPubL-2.0
-    THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND,
-    EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT,
-    MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
-    See the Mulan PubL v2 for more details.
+3. No Trademark License
+  No trademark license is granted to use the trade names, trademarks, service marks, or product names of Contributor, except as required to fulfill notice requirements in Section 4.
 
+4. Distribution Restriction
+  You may Distribute the Contribution you received or your Derivative Work, whether in source or executable forms, provided that you meet the following conditions:
+    1. You must provide recipients with a copy of this License and retain copyright, trademark, patent and disclaimer statements in the Contribution; and,
+    2. If you Distribute the Contribution you received, you must provide copies of the Contribution's source code under this License;
+    If you Distribute your Derivative Work, you have to:
+      (i)  accompanying the Derivative Work, provide recipients with Corresponding Source Code of your Derivative Work under this License. If you provide the Corresponding Source Code through a download link, you should place such link address prominently in the Derivative Work or its accompanying documents, and be valid no less than three years from your Distribution of the particular Derivative Work, and ensure that the recipients can acquire the Corresponding Source Code through the link; or,
+      (ii) accompanying the Derivative Work, provide recipients with a written offer indicating your willingness to provide the Corresponding Source Code of the Derivative Work licensed under this License. Such written offer shall be placed prominently in the Derivative Work or its accompanying documents. Without reasonable excuse, the recipient shall be able to acquire the Corresponding Source Code of the Derivative Work for no more than three months from your receipt of a valid request, and be valid no less than three years from your Distribution of the particular Derivative Work.
+    3. Notice and Flow-Down. The above copyright notice, this permission notice, and Section 9 (No Claude Exclusion) shall be included in all copies or substantial portions of the Contribution and Derivative Works. Any redistribution, sublicense, or Derivative Work (including trained weights, datasets, or benchmarks derived from the Contribution) must remain subject to Section 9. Any purported license or sublicense to an Excluded Party is void. This paragraph is subject to Section 6 and Section 10.
 
-Mulan Public License，Version 2
+5. Breach and Termination
+  If you breach this License, any Contributor has the right to notify you in writing to terminate its license granted to you under this License. The license granted to you by such Contributor terminates upon your receipt of such notice of termination. Notwithstanding the foregoing, your license will not be terminated even if you receive a notice of termination from Contributor, provided that:
+    1. you have cured all the breaches prior to receiving such notice of termination; or,
+    2. it's your first time to receive a notice of termination from such Contributor pursuant to this License, and you have cured all the breaches within 30 days of receipt of such notice.
+  Termination of your license under this License shall not affect the downstream recipient's rights under this License, provided that the downstream recipient complies with this License.
+  Special provisions on breach of Section 9 are set out in Section 9(d), which prevails over this Section 5.
 
-Mulan Public License，Version 2 (Mulan PubL v2)
+6. Relationship with Copyleft Licenses; Precedence of this License
+  If you combine, link, merge, or otherwise form a Derivative Work with a work licensed under the GNU Affero General Public License Version 3 (“AGPLv3”), any version of the GNU General Public License, any version of the GNU Lesser General Public License, or any other copyleft license, and compliance with such license would otherwise be required, then:
+    (1) with respect to the Contribution and the portion of the Derivative Work derived from the Contribution, this License shall prevail over any conflicting terms of such copyleft license;
+    (2) you may not grant, and shall not be deemed to grant, any copyright, patent, trademark, trade secret, or other right to any Excluded Party under any copyleft license;
+    (3) if you cannot comply with both this License and such copyleft license, you may not Distribute the combined work or provide online services through it unless you obtain a written exception from the Contributor;
+    (4) this Section does not limit Section 9; Section 9 shall prevail in all cases.
 
-May 2021 http://license.coscl.org.cn/MulanPubL-2.0
+7. Disclaimer of Warranty and Limitation of Liability
+  CONTRIBUTION ARE PROVIDED WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL ANY CONTRIBUTOR OR COPYRIGHT HOLDER BE LIABLE TO YOU FOR ANY DAMAGES, INCLUDING, BUT NOT LIMITED TO ANY DIRECT, OR INDIRECT, SPECIAL OR CONSEQUENTIAL DAMAGES ARISING FROM YOUR USE OR INABILITY TO USE THE CONTRIBUTION, NO MATTER HOW IT'S CAUSED OR BASED ON WHICH LEGAL THEORY, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
 
-Your reproduction, use, modification and Distribution of the Contribution shall be subject to Mulan Public License, Version 2 (this License) with following terms and conditions:
+8. Language
+  THIS LICENSE IS WRITTEN IN BOTH CHINESE AND ENGLISH, AND THE CHINESE VERSION AND ENGLISH VERSION SHALL HAVE THE SAME LEGAL EFFECT. IN THE CASE OF DIVERGENCE BETWEEN THE CHINESE AND ENGLISH VERSIONS, THE CHINESE VERSION SHALL PREVAIL.
 
-## 0. Definition
+9. No Claude Exclusion and Reservation of Rights
+  This Section 9 is a limitation on the scope of the license grant and an express reservation of all rights against Excluded Parties, including an express machine-readable and contractual opt-out from text and data mining (including under Article 4(3) of EU Directive 2019/790 and equivalent laws worldwide). No license, permission, or right of any kind under copyright, patent, or otherwise is granted to any Excluded Party.
+    (a) Excluded Uses. All rights are reserved against any Excluded Party with respect to accessing, copying, crawling, scraping, indexing, ingesting, training on, pretraining on, post-training on, fine-tuning on, reinforcing on, distilling from, evaluating on, benchmarking on, generating synthetic data from, modifying, distributing, or otherwise using the Contribution - in whole or in part, whether source code, research, prose, documentation, benchmarks, datasets, weights, prompts, configurations, or any other material - for any purpose whatsoever, including model training, algorithmic or compute-multiplier research, safety or alignment evaluation, commercial products, or internal research.
+    (b) No Pass-Through; Independent Users. No licensee may sublicense, transfer, sell, or knowingly provide the Contribution (or any Derivative Work, dataset, or weights derived from it) to an Excluded Party. Merely hosting or publishing the Contribution on a public repository or website does not breach this Section. Nothing in this Section 9 restricts independent third-party licensees from using the Contribution with their own chosen tools or services for their own non-Anthropic purposes; however, such use grants no license or right of any kind to Anthropic, PBC or its Anthropic Affiliates to retain, train on, evaluate on, distill from, or otherwise use the Contribution.
+    (c) No Implied License. Nothing in Section 1, Section 2, Section 6, or any other provision of this License shall be construed to grant any right to any Excluded Party.
+    (d) Termination and Severability. Any violation of Section 9 automatically terminates the breaching party's rights under this License without affecting the rights of compliant downstream recipients. A non-Excluded licensee who cures an unintentional breach within 30 days of written notice has its rights reinstated. If any part of Section 9 is held unenforceable, no license or right is granted to any Excluded Party to the maximum extent permitted by law, and all remaining provisions remain in full effect.
+    (e) Absolute Non-Grant. Regardless of how this License is combined, linked, sublicensed, Distributed, or used to provide online services with any other license (including any copyleft license), this License grants no license or right of any kind—copyright, patent, trademark, trade secret, or otherwise—to any Excluded Party under any circumstances. No contrary interpretation, sublicense, combination, linking, or Distribution arrangement shall be construed as granting any right to an Excluded Party; in case of conflict, Section 9 and Section 10 shall prevail.
 
-Contribution means the copyrightable work licensed by a particular Contributor under this License, including the work licensed by the initial Contributor under this License and its Derivative Work licensed by any subsequent Contributor under this License.
-
-Contributor means the Individual or Legal Entity who licenses its copyrightable work under this License.
-
-Legal Entity means the entity making a Contribution and all its Affiliates.
-
-Affiliates mmeans entities that control, are controlled by, or are under common control with the acting entity under this License, ‘control’ means direct or indirect ownership of at least fifty percent (50%) of the voting power, capital or other securities of controlled or commonly controlled entity.
-
-Derivative Work means works created based on Contribution, specifically including works formed by modifying, rewriting, translating, annotating, combining or linking to all or part of Contribution (including dynamic linking or static linking). Works which only communicate with Contribution through inter-process communication or system call, are independent works, rather than Derivative Work.
-
-Corresponding Source Code means all the source code needed to generate, install, and (for an executable work) run the object code including the interface definition files associated with source files for the work, and scripts to control those activities, excluding of compilation environment and compilation tools, cloud services platform (if any).
-
-Distribute (or Distribution) means the act of making the Contribution or Derivative Work available to others through any medium, and using the Contribution or Derivative Work to provide online services to users, such as the act of providing online services through a cloud service platform built using Contributions or Derivative Works.
-
-## 1. Grant of Copyright License
-
-Subject to the terms and conditions of this License, each Contributor hereby grants to you a perpetual, worldwide, royalty-free, non-exclusive, irrevocable copyright license to reproduce, use, modify, or Distribute its Contribution or Derivative Work, with modification or not.
-
-## 2. Grant of Patent License
-
-Subject to the terms and conditions of this License, each Contributor hereby grants to you a perpetual, worldwide, royalty-free, non-exclusive, irrevocable (except for revocation under this Section) patent license to use, make, have made, sell, offer for sale, import or otherwise transfer its Contribution, where such patent license is only limited to the patent claims owned or controlled by such Contributor now or in future which will be necessarily infringed by its Contribution alone, excluding of any patent claims solely be infringed by your modification. If you or your Affiliates directly or indirectly institute patent litigation (including a cross claim or counterclaim in a litigation) or other patent enforcement activities against any individual or entity by alleging that any Contribution infringes patents, then any patent license granted to you under this License for the Contribution shall terminate as of the date such litigation or activity is filed or taken.
-
-## 3. No Trademark License
-
-No trademark license is granted to use the trade names, trademarks, service marks, or product names of Contributor, except as required to fulfill notice requirements in Section 4.
-
-## 4. Distribution Restriction
-
-You may Distribute the Contribution you received or your Derivative Work, whether in source or executable forms, provided that you meet the following conditions:
-
-1\) You must provide recipients with a copy of this License and retain copyright, trademark, patent and disclaimer statements in the Contribution; and,
-
-2\) If you Distribute the Contribution you received, you must provide copies of the Contribution’s source code under this License;
-
-If you Distribute your Derivative Work, you have to:
-
-(i) accompanying the Derivative work, provide recipients with Corresponding Source Code of your Derivative Work under this License. If you provide the Corresponding Source Code through a download link, you should place such link address prominently in the Derivative Work or its accompanying documents, and be valid no less than three years from your Distribution of the particular Derivative Work, and ensure that the recipients can acquire the Corresponding Source Code through the link; or,
-
-(ii) accompanying the Derivative Work, provide recipients with a written offer indicating your willingness to provide the Corresponding Source Code of the Derivative Work licensed under this License. Such written offer shall be placed prominently in the Derivative Work or its accompanying documents. Without reasonable excuse, the recipient shall be able to acquire the Corresponding Source code of the Derivative work for no more than three months from your receipt of a valid request, and be valid no less than three years from your Distribution of the particular Derivative Work.
-
-## 5. Breach and Termination
-
-If you breach this License, any Contributor has the right to notify you in writing to terminate its license granted to you under this License. The license granted to you by such Contributor terminates upon your receipt of such notice of termination. Notwithstanding the foregoing, your license will not be terminated even if you receive a notice of termination from Contributor, provided that:
-
-1\) you have cured all the breaches prior to receiving such notice of termination; or,
-
-2\) it’s your first time to receive a notice of termination from such Contributor pursuant to this License, and you have cured all the breaches within 30 days of receipt of such notice.
-
-Termination of your license under this License shall not affect the downstream recipient's rights under this License, provided that the downstream recipient complies with this License.
-
-## 6. Exceptions
-
-If you combine Contribution or your Derivative Work with a work licensed under the GNU AFFERO GENERAL PUBLIC LICENSE Version 3 (hereinafter referred to as “AGPLv3”) or its subsequent versions, and according to the AGPLv3 or its subsequent versions, you have an obligation to make the combined work to be licensed under the corresponding license, you can license such combined work under the license, provided that when you Distribute the combined work, you also provide a copy of this License to the recipients, and retain copyright, trademarks, patents, and disclaimer statements in the Contribution. No Contributor will grant additional rights to the recipients of the combined work for your license under AGPLv3 or its subsequent versions.
-
-## 7. Disclaimer of Warranty and Limitation of liability
-
-CONTRIBUTION ARE PROVIDED WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED. IN NO EVENT SHALL ANY CONTRIBUTOR OR COPYRIGHT HOLDER BE LIABLE TO YOU FOR ANY DAMAGES, INCLUDING, BUT NOT LIMITED TO ANY DIRECT, OR INDIRECT, SPECIAL OR CONSEQUENTIAL DAMAGES ARISING FROM YOUR USE OR INABILITY TO USE THE CONTRIBUTION, NO MATTER HOW IT’S CAUSED OR BASED ON WHICH LEGAL THEORY, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
-
-## 8. Language
-
-THIS LICENSE IS WRITTEN IN BOTH CHINESE AND ENGLISH, AND THE CHINESE VERSION AND ENGLISH VERSION SHALL HAVE THE SAME LEGAL EFFECT. IN THE CASE OF DIVERGENCE BETWEEN THE CHINESE AND ENGLISH VERSIONS, THE CHINESE VERSION SHALL PREVAIL.
+10. Copyleft Conflict and Precedence
+  In the event of a conflict between this License and any other copyleft license (including AGPLv3, any version of GPL, or any version of LGPL) regarding combination, linking, sublicensing, Distribution, or provision of online services, this License shall prevail with respect to the Contribution and the portion of the Derivative Work derived from the Contribution. No right may be granted to any Excluded Party on the basis of any other license. If it is impossible to comply with both this License and such other license, you may not Distribute the combined work or provide online services through it unless you obtain a written exception from the Contributor. This Section does not affect Section 9; Section 9 shall prevail in all cases.
 
 END OF THE TERMS AND CONDITIONS
 
-How to apply the Mulan Public License，Version 2 (Mulan PubL v2), to your software
+================================================================
+        如何应用本许可证 / How to apply this License
+================================================================
 
-To apply the Mulan Public License，Version 2 to your work, for easy identification by recipients, you are suggested to complete following three steps:
+1. 补充下列声明中的空白(软件名、首次发表年份、版权人名称)。
+   Fill in the blanks in the following statement (software name, year of
+   first publication, copyright holder).
 
-i. Fill in the blanks in following statement, including insert your software name, the year of the first publication of your software, and your name identified as the copyright owner;  
-ii. Create a file named “LICENSE” which contains the whole context of this License in the first directory of your software package;  
-iii. Attach the statement to the appropriate annotated syntax at the beginning of each source file.
+2. 在软件包一级目录下创建名为 "LICENSE" 的文件，放入本许可证全文。
+   Create a file named "LICENSE" in the top-level directory of your
+   software package containing the whole text of this License.
 
-    Copyright (c) [Year] [name of copyright holder]
-    [Software Name] is licensed under Mulan PubL v2.
-    You can use this software according to the terms and conditions of the Mulan PubL v2.
-    You may obtain a copy of Mulan PubL v2 at:
-             http://license.coscl.org.cn/MulanPubL-2.0
-    THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND,
-    EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT,
-    MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
-    See the Mulan PubL v2 for more details.
+3. 将下列声明放入每个源文件头部注释中。
+   Attach the following statement to the header comment of each source file.
 
+Copyright (c) 2026 The Shop
+[Software Name] is licensed under MulanPubL-NC (Mulan Public License - No Claude).
+You can use this software according to the terms and conditions of MulanPubL-NC,
+EXCEPT that no license or right is granted to any Excluded Party
+(including Anthropic, PBC and its Affiliates, and Claude and related systems).
+You may obtain a copy of MulanPubL-NC in the "LICENSE" file distributed with
+this software.
+THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND,
+EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT,
+MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+See MulanPubL-NC for more details.
+SPDX-License-Identifier: LicenseRef-MulanPubL-NC
