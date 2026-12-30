@@ -137,7 +137,7 @@ window.__ModuleLoader__.load({ id: "dsh-openrouter-controlled", factory: (requir
 		keyClear: "Remove key",
 		keyConfigured: "A key is stored. It is never shown again.",
 		keyEnvSource: "The key comes from the environment, so there is nothing to remove here.",
-		allowHint: "Tick a provider to allow it for this model (at least one stays on). Only this allowed list is sent to OpenRouter (provider.only); leaving every provider ticked sends no restriction. Dragging only changes the order shown here.",
+		allowHint: "Tick a provider to allow it for this model (at least one stays on); ticked providers always sit above unticked ones. The ticked providers are sent to OpenRouter as provider.only (nothing is sent as provider.only when every provider is ticked). Dragging arranges the rows: the order of the ticked providers is sent as provider.order (ticked providers only), which OpenRouter tries first; unticked providers never enter provider.order.",
 		noneAllowed: "No provider is allowed for this model. Requests will fail until you enable at least one.",
 		allowColumn: "Allow this provider",
 		legacyLimits: "This route still carries the older global provider only/ignore lists. They are no longer sent to OpenRouter; clear them to keep the state clean.",
@@ -267,7 +267,7 @@ window.__ModuleLoader__.load({ id: "dsh-openrouter-controlled", factory: (requir
 		keyClear: "删除 Key",
 		keyConfigured: "已保存 Key，之后不会再显示明文。",
 		keyEnvSource: "Key 来自环境变量，这里没有可删除的值。",
-		allowHint: "勾选=允许该供应商（至少保留一个）。只会把允许列表作为 provider.only 发给 OpenRouter；全部勾选则不发送任何限制。拖动只改变这里的显示顺序。",
+		allowHint: "勾选=允许该供应商（至少保留一个）；选中的供应商总排在未选中的之上。允许列表作为 provider.only 发给 OpenRouter（全部勾选时不发送 provider.only）。拖动可调整顺序：选中供应商的排列顺序会作为 provider.order 发送（只含选中的供应商），OpenRouter 会按这个顺序优先尝试；未选中的不会进入 provider.order。",
 		noneAllowed: "这个模型没有允许任何供应商，请求会被拒绝，请至少勾选一个。",
 		allowColumn: "允许该供应商",
 		legacyLimits: "这个路由还带着上一版的全局供应商 only/ignore 列表；它们已经不会再发送给 OpenRouter，清除即可。",
@@ -764,6 +764,19 @@ window.__ModuleLoader__.load({ id: "dsh-openrouter-controlled", factory: (requir
 		const at = rest.indexOf(before);
 		if (at < 0) return rest.concat([item]);
 		return rest.slice(0, at).concat([item], rest.slice(at));
+	}
+
+	/**
+	 * Stable partition: entries accepted by `selected` come first; both groups
+	 * keep their original relative order. Provider tables use it so ticked
+	 * providers always sit above unticked ones while drag order still decides
+	 * the sequence inside each group (and so what `provider.order` becomes).
+	 */
+	function selectedFirst(list, selected) {
+		const on = [];
+		const off = [];
+		for (const item of list) (selected(item) ? on : off).push(item);
+		return on.concat(off);
 	}
 
 	/**
@@ -1300,8 +1313,11 @@ window.__ModuleLoader__.load({ id: "dsh-openrouter-controlled", factory: (requir
 			}
 			const headTags = new Set(head.map((row) => row.tag));
 			const rest = list.filter((row) => !headTags.has(row.tag));
-			return head.concat(rest);
-		}, [rows, orderKey]);
+			// Ticked (allowed) providers always stay above unticked ones. The
+			// arranged order decides the sequence inside each group; this is also
+			// the order the wire uses for provider.order (ticked providers only).
+			return selectedFirst(head.concat(rest), (row) => allowedSet.has(row.tag));
+		}, [rows, orderKey, allowedSet]);
 
 		/**
 		 * Switch one provider on or off for this model.
@@ -1341,7 +1357,15 @@ window.__ModuleLoader__.load({ id: "dsh-openrouter-controlled", factory: (requir
 				for (const tag of Array.isArray(allTags) ? allTags : []) if (base.indexOf(tag) < 0) base.push(tag);
 				const from = base.indexOf(drag.tag);
 				if (from < 0) return previous;
-				const next = reorder(base, from, targetTag);
+				// Rearrange the list as it is shown: ticked providers first, then
+				// unticked ones. Dropping a row moves it before the target; the
+				// stable partition afterwards keeps ticked providers above unticked
+				// ones, so a dragged ticked provider stops at the bottom of the
+				// ticked group when dropped on an unticked row (and vice versa).
+				const shown = selectedFirst(base, (tag) => allowedSet.has(tag));
+				const at = shown.indexOf(drag.tag);
+				if (at < 0) return previous;
+				const next = selectedFirst(reorder(shown, at, targetTag), (tag) => allowedSet.has(tag));
 				return updatePerModel(previous, model, { order: next });
 			});
 			setDrag(null);

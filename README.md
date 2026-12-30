@@ -57,8 +57,9 @@ OpenRouter 路由默认注册为 **`openrouter-routing`**：`openrouter` 这个�
 - 顶部搜索框按 id / 名称过滤，勾选框把模型加入或移出**候选列表**。
 - 已勾选的模型排在前面，可拖动排序，顺序会保存；未勾选的模型不可拖动。
 - 点开任一模型看它的供应商表（列：勾选、供应商与属性、Input / Mtok、Output / Mtok、Cache Read / Mtok、Audio Cache / Mtok、延迟、吞吐、可用率）。价格是按端点 `discount` 折算后的每百万 token 美元价；延迟（端点返回的是毫秒，界面 <1000 显示 ms，否则显示秒）与吞吐取端点统计的 `p50`；可用率取 `uptime_last_30m`。
-- 供应商仍然是**按端点**开关：每个端点（含 `Standard/Priority/Flex/Ultrafast` 变体）一个勾选框，默认全开；勾选结果就是发给 OpenRouter 的 `provider.only` 列表，所以「只允许 Priority 端点」这种细粒度是可以表达的（`google-vertex/global/priority` 会原样发出）。全开时不发任何 `provider` 字段。
-- 供应商之间可拖动排序，但顺序只影响这里的显示（不再发 `provider.order`）。
+- 供应商仍然是**按端点**开关：每个端点（含 `Standard/Priority/Flex/Ultrafast` 变体）一个勾选框，默认全开；勾选结果就是发给 OpenRouter 的 `provider.only` 列表，所以「只允许 Priority 端点」这种细粒度是可以表达的（`google-vertex/global/priority` 会原样发出）。全开时不发 `provider.only`。
+- **选中的供应商总是排在未选中的之上**（两组各自保留拖动后的相对顺序）；拖到另一组边上也只会在本组内换位。
+- 供应商之间可拖动排序：**选中供应商的排列顺序会作为请求体的 `provider.order` 发送**（provider slug，去重后按首次出现排序，只含选中的供应商），所以拖动调整的就是 OpenRouter 实际优先尝试的供应商顺序；未选中的供应商不会进入 `provider.order`。全部勾选（没有允许列表）时，拖动过的整份顺序仍作为 `provider.order` 发出；没拖过且全部勾选时没有 `provider` 字段。
 - 属性标签：tier 文字标签 `[Standard]` / `[Flex]` / `[Priority]` / `[Ultrafast]`（Standard 保持纯文字），政策标签带图标，读自 OpenRouter 模型页的数据（公开 REST 接口不提供政策字段，插件用一次 `RSC: 1` 请求取模型页里的端点数据，缓存 10 分钟）：`[无数据保留]`（`data_policy.retainsPrompts=false` 且 `safetyRetention=false`，或 tag 带 `zdr`）、`[保留不训练]`（`retainsPrompts=true`）、`[用于训练]`（`training`/`trainingOpenRouter`）、`[合规审查]`（`requiresUserIDs`）、`[临时供应商]`（`is_provisional`）、`[仅限 BYOK]`（`is_byok_only`）、`[不可用]`（`status≠0` 或 `is_disabled`）。字段没给时显示为未知，不瞎猜。
 - 图标直接取自 OpenRouter 网页使用的 Lucide 字形（shield-check / shield-half / search / flask-conical / file-clock / lock / circle-question-mark / zap），24×24、stroke 2，跟随文字颜色。
 - 筛选条在**每个模型卡片内部**（供应商表格上方，不是模型列表上方）：区域单选（不限 / EU / US）+ 保留 / 训练 / BYOK / 临时 四组勾选，按模型独立保存为 `perModel[model].filters`。它们既是视图过滤，也会**收窄该模型的允许列表**：例如全选后只留 EU，则发出去的 `provider.only` 就是该模型所有 EU 端点；未知政策的端点不会被隐藏。
@@ -74,9 +75,11 @@ OpenRouter 路由默认注册为 **`openrouter-routing`**：`openrouter` 这个�
 ## 请求怎么发
 
 1. 模型选择器选中的 `Configured` 代表「按面板配置」。面板候选列表的第一项是主模型，其余按顺序作为 `models` 兜底；列表为空时请求直接以 `INVALID_CONFIG` 失败并提示去面板勾选模型（不会把 `configured` 这个字符串发给 OpenRouter）。
-2. 发给 OpenRouter 的供应商控制**只有一个字段**：`provider.only`，内容是面板里「允许」的 provider slug 列表（端点 tag 折叠成 slug，例如 `google-vertex/global/priority` → `google-vertex`）。全部允许时不发送任何 `provider` 字段；一个都不允许时请求以 `INVALID_CONFIG` 失败并在面板里提示。
-   - **不再发送** `provider.ignore`、`provider.order`、`provider.sort`、`allow_fallbacks`、`data_collection`、`require_parameters`：账号级隐私设置已经在筛选供应商池，请求级 deny 列表叠加它会产生 `All providers have been ignored`（HTTP 404）。
-   - 区域/保留/训练/BYOK/临时 既过滤视图，也把该模型的允许列表收窄到"符合条件的端点"；拖动只影响显示顺序。区域单选另外决定请求发往官方主机还是 `eu.` / `us.` 区域主机。
+2. 发给 OpenRouter 的供应商控制是两个字段：
+   - `provider.only`：面板里「允许」的端点列表（端点 tag 原样保留，如 `google-vertex/global/priority`，不是只有 base slug）。全部允许时不发送 `provider.only`；一个都不允许时请求以 `INVALID_CONFIG` 失败并在面板里提示。
+   - `provider.order`：按面板中**选中的供应商的当前排列顺序**换算成 base provider slug 并去重（`google-vertex/global/priority` → `google-vertex`）。有允许列表时它只含被允许的供应商：先按拖动顺序，其余被允许但还没排到的按允许列表顺序接在后面；没有允许列表时按拖过的整份顺序发出。没拖过且没有允许列表时不发 `provider.order`。
+   - **不再发送** `provider.ignore`、`provider.sort`、`allow_fallbacks`、`data_collection`、`require_parameters`：账号级隐私设置已经在筛选供应商池，请求级 deny 列表叠加它会产生 `All providers have been ignored`（HTTP 404）。
+   - 区域/保留/训练/BYOK/临时 既过滤视图，也把该模型的允许列表收窄到"符合条件的端点"；拖动顺序现在决定 `provider.order`。区域单选另外决定请求发往官方主机还是 `eu.` / `us.` 区域主机。
 3. 采样参数按勾选写入请求体，最后合并强制 JSON。
 
 > 注意：OpenRouter 的 `provider` 是请求级设置。候选列表跨多个模型时，主模型的允许列表会作用到兜底模型上；需要严格按模型限制时，把候选列表收敛成一个模型。
@@ -148,7 +151,7 @@ OpenRouter 路由默认注册为 **`openrouter-routing`**：`openrouter` 这个�
 ## 开发
 
 ```sh
-node --test tests/wire.test.mjs tests/subagent-tools.test.mjs   # 离线测试：状态合并、请求体、价格/分类、SSE 解析、错误码；子智能体工具的参数校验、策略门禁与调用参数
+node --test tests/wire.test.mjs tests/subagent-tools.test.mjs tests/provider-order.test.mjs   # 离线测试：状态合并、请求体、价格/分类、SSE 解析、错误码；子智能体工具的参数校验/策略门禁；供应商拖拽顺序与选中置顶
 ```
 
 测试不访问网络（`fetch` 被替换）。
